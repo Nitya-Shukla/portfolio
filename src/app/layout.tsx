@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk, Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { her } from "@/lib/content";
 
-const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
+const body = Inter({ variable: "--font-sans", subsets: ["latin"] });
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: `${her.name} · ${her.role}`,
@@ -22,17 +21,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
-    >
-      <head>
-        <noscript>
-          {/* Reveals are JS-driven; without it, show everything. */}
-          <style>{`[data-cut]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-      </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="en" className={`dark ${body.variable} ${mono.variable} antialiased`}>
+      <body className="flex min-h-screen flex-col overflow-x-clip font-sans">{children}</body>
     </html>
   );
 }

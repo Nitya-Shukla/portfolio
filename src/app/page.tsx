@@ -1,26 +1,11 @@
-import { Starfield } from "@/components/scene/starfield";
-import { Frame } from "@/components/scene/frame";
-import { TitleCard } from "@/components/scene/title-card";
-import { Builds, EndCard, Kit, Work } from "@/components/scene/rest";
+import { Wall } from "@/components/bento/wall";
+import { Dock } from "@/components/bento/dock";
 
 export default function Home() {
   return (
-    <>
-      <Starfield />
-      <div className="grain" aria-hidden />
-      <div className="vignette" aria-hidden />
-      <Frame />
-      <main className="flex-1">
-        <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
-          <TitleCard />
-        </div>
-        <Builds />
-        <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
-          <Work />
-          <Kit />
-          <EndCard />
-        </div>
-      </main>
-    </>
+    <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 sm:pt-10">
+      <Wall />
+      <Dock />
+    </main>
   );
 }

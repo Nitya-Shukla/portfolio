@@ -25,6 +25,8 @@ export type Build = {
   index: string;
   name: string;
   kicker: string;
+  /** One short line for the tile face. */
+  teaser: string;
   plate: Plate;
   premise: string;
   points: string[];
@@ -36,10 +38,11 @@ export type Build = {
 
 export const builds: Build[] = [
   {
-    slug: "mc-bot",
+    slug: "minecraft-bot",
     index: "01",
-    name: "mc-bot",
+    name: "minecraft-bot",
     kicker: "An agent that plays Minecraft",
+    teaser: "Ten tools, a reflex layer, and a voice in game chat.",
     plate: "voxel",
     premise:
       "Give a language model a world it can act in and the interesting problem is not the model. It is the hands: what the agent is allowed to do, how it sees, and what happens in the second and a half before it can think.",
@@ -58,6 +61,7 @@ export const builds: Build[] = [
     index: "02",
     name: "A web server",
     kicker: "Built from the request up",
+    teaser: "A static file server with no framework underneath it.",
     plate: "layers",
     premise:
       "Frameworks are easy to use and easy to not understand. So I wrote the thing they are hiding: a server that takes a raw request and decides, itself, what a path means.",
@@ -75,6 +79,7 @@ export const builds: Build[] = [
     index: "03",
     name: "Akinator, agent edition",
     kicker: "Twenty questions, played by a model",
+    teaser: "An agent that researches its own guesses mid-game.",
     plate: "branch",
     premise:
       "The game is a search problem wearing a costume. Every question should cut the space of answers roughly in half, and the agent has to decide what to ask next while it is still uncertain.",
@@ -92,6 +97,7 @@ export const builds: Build[] = [
     index: "04",
     name: "Alien Invasion",
     kicker: "Where the loop started",
+    teaser: "A 2D shooter, and the honest game loop underneath.",
     plate: "fleet",
     premise:
       "A 2D shooter is a game loop, and a game loop is the most honest program there is: read input, move everything, resolve what collided, draw, repeat, sixty times a second.",
@@ -144,7 +150,7 @@ export const also = [
 
 export const education = {
   school: "Gyan Ganga Institute of Technology and Sciences",
-  degree: "B.E. Computer Science and Engineering",
-  period: "2021 to 2026",
+  degree: "B.Tech Computer Science and Engineering",
+  period: "Graduated 2026",
   place: "Jabalpur, India",
 } as const;
