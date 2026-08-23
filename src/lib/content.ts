@@ -1,0 +1,150 @@
+/**
+ * All site content. Projects are described from what the code actually does,
+ * which is the point of showing them.
+ */
+
+export const her = {
+  name: "Nitya Shukla",
+  handle: "Nitya-Shukla",
+  role: "Backend Engineer",
+  logline: "I build the machinery behind the product.",
+  sub: "Python and APIs, agents that use tools, and the layers underneath that nobody sees until they break.",
+  location: "Jabalpur, India",
+  email: "nityashukla444@gmail.com",
+  resume: "/Nitya_Shukla_Resume.pdf",
+  links: {
+    github: "https://github.com/Nitya-Shukla",
+    email: "mailto:nityashukla444@gmail.com",
+  },
+} as const;
+
+export type Plate = "voxel" | "layers" | "branch" | "fleet";
+
+export type Build = {
+  slug: string;
+  index: string;
+  name: string;
+  kicker: string;
+  plate: Plate;
+  premise: string;
+  points: string[];
+  close: string;
+  stack: string[];
+  href?: string;
+  hrefNote?: string;
+};
+
+export const builds: Build[] = [
+  {
+    slug: "mc-bot",
+    index: "01",
+    name: "mc-bot",
+    kicker: "An agent that plays Minecraft",
+    plate: "voxel",
+    premise:
+      "Give a language model a world it can act in and the interesting problem is not the model. It is the hands: what the agent is allowed to do, how it sees, and what happens in the second and a half before it can think.",
+    points: [
+      "Ten tools exposed over MCP: move, mine, place, craft, eat, drop, world state, block search, status, abort. Each has a typed schema the model is held to.",
+      "A reflex layer that runs in-process, with no model in the loop, reacting to the game's own events. A creeper fuse lasts 1.5 seconds; a chat round trip does not fit inside it.",
+      "A voice in game chat, so the agent is spoken to where it lives rather than through a terminal on the side.",
+      "Around twenty test files across the bot, chat, tool and reflex layers, including live tests against a running server.",
+    ],
+    close: "The model gets to be the brain because everything else is already reliable.",
+    stack: ["TypeScript", "MCP", "mineflayer", "Node", "zod"],
+    href: "https://github.com/Nitya-Shukla/minecraft_agent",
+  },
+  {
+    slug: "web-server",
+    index: "02",
+    name: "A web server",
+    kicker: "Built from the request up",
+    plate: "layers",
+    premise:
+      "Frameworks are easy to use and easy to not understand. So I wrote the thing they are hiding: a server that takes a raw request and decides, itself, what a path means.",
+    points: [
+      "A static file server written directly against Python's low-level request handler, with no framework between the request and the decision.",
+      "Routing as an ordered set of cases, each one asked in turn whether it applies: missing path, plain file, directory with an index, directory without one, and a catch-all that refuses politely.",
+      "Files and generated directory listings served with the right status codes, and HTML error pages for anything that cannot be resolved.",
+    ],
+    close: "Small on purpose. The point was to know what happens, not to ship a framework.",
+    stack: ["Python", "http.server", "OOP dispatch"],
+    href: "https://github.com/Nitya-Shukla/web_server",
+  },
+  {
+    slug: "akinator",
+    index: "03",
+    name: "Akinator, agent edition",
+    kicker: "Twenty questions, played by a model",
+    plate: "branch",
+    premise:
+      "The game is a search problem wearing a costume. Every question should cut the space of answers roughly in half, and the agent has to decide what to ask next while it is still uncertain.",
+    points: [
+      "A single agent with tools rather than a decision tree, free to research candidate answers with live web search between turns.",
+      "A React frontend over a FastAPI backend, with per-session state so several games can run at once.",
+      "Turns held to one to three seconds, because a guessing game that stalls stops being a game.",
+    ],
+    close: "Built with my partner. The repository is not public yet.",
+    stack: ["LangGraph", "FastAPI", "React", "Gemini", "Tavily"],
+    hrefNote: "link soon",
+  },
+  {
+    slug: "alien-invasion",
+    index: "04",
+    name: "Alien Invasion",
+    kicker: "Where the loop started",
+    plate: "fleet",
+    premise:
+      "A 2D shooter is a game loop, and a game loop is the most honest program there is: read input, move everything, resolve what collided, draw, repeat, sixty times a second.",
+    points: [
+      "Object-oriented from the start: separate ship, bullet, alien, settings and statistics objects, with sprite groups holding the fleet and the shots.",
+      "Fleet spawning and edge detection, collision resolution between bullets and aliens, lives, and a restart flow behind a play button.",
+      "Keyboard input handled per frame, so movement feels continuous instead of stepped.",
+    ],
+    close: "Not the most complicated thing here. It is where the instinct for a tight loop came from.",
+    stack: ["Python", "pygame", "OOP"],
+    href: "https://github.com/Nitya-Shukla/alien_invasion",
+  },
+];
+
+export const experience = {
+  org: "SlothPays",
+  role: "Founding Engineer",
+  period: "Nov 2024 to Dec 2025",
+  line: "First engineer. Built the automation product and the services under it.",
+  points: [
+    "An agentic Instagram service on FastAPI, wired to the WhatsApp Business API, handling live customer queries, contact collection and personalized follow-up across both channels.",
+    "A 30% improvement in processing speed on the hot path, deployed to GCP Linux servers.",
+    "Gamified learning backends on FastAPI and MongoDB, with an LLM generating follow-up questions from a learner's answers.",
+    "A real-time school event service on FastAPI and WebSockets, firing timed events reliably over long-lived connections.",
+  ],
+} as const;
+
+export const toolbox = [
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
+  {
+    group: "Backend",
+    items: ["FastAPI", "Flask", "Node", "REST", "WebSockets", "Pydantic", "SQLAlchemy"],
+  },
+  {
+    group: "Agents and LLMs",
+    items: ["MCP", "tool calling", "LangGraph", "LangChain", "RAG", "structured output"],
+  },
+  {
+    group: "Data and cloud",
+    items: ["PostgreSQL", "MongoDB", "Neo4j", "Pinecone", "ChromaDB", "Docker", "AWS", "GCP"],
+  },
+  { group: "Also", items: ["Linux", "Git", "Postman", "n8n", "pygame", "node:test"] },
+] as const;
+
+export const also = [
+  "FamilyGuard, a Neo4j health knowledge graph with Pinecone retrieval and LLM-written summaries.",
+  "A lead-generation pipeline on n8n with an LLM verification step before anything reaches a human.",
+  "A CRM email automation service on the Resend and HubSpot APIs.",
+] as const;
+
+export const education = {
+  school: "Gyan Ganga Institute of Technology and Sciences",
+  degree: "B.E. Computer Science and Engineering",
+  period: "2021 to 2026",
+  place: "Jabalpur, India",
+} as const;
