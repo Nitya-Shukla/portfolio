@@ -101,6 +101,13 @@
   border-color: var(--border);
 }
 
+html,
+body {
+  /* Nothing on this page may create a sideways scroll. clip is not supported
+     everywhere, so hidden is the value that has to hold. */
+  overflow-x: hidden;
+}
+
 html {
   scroll-behavior: smooth;
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;

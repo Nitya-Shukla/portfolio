@@ -144,7 +144,7 @@ export function Wall() {
 
       {/* marquee */}
       <Tile delay={0.38} interactive={false} className="sm:col-span-2 lg:col-span-4">
-        <div className="w-full min-w-0 overflow-hidden">
+        <div className="w-full max-w-full min-w-0 overflow-hidden">
           <div className="marquee-track gap-8">
           {[...marquee, ...marquee].map((m, i) => (
             <span
