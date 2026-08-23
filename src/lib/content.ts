@@ -113,10 +113,10 @@ export const builds: Build[] = [
 ];
 
 export const experience = {
-  org: "SlothPays",
-  role: "Founding Engineer",
+  org: "Fika AI Research",
+  role: "SDE Intern",
   period: "Nov 2024 to Dec 2025",
-  line: "First engineer. Built the automation product and the services under it.",
+  line: "Backend work on an agentic automation product: the services under it, the integrations around it, and the LLM pieces on top.",
   points: [
     "An agentic Instagram service on FastAPI, wired to the WhatsApp Business API, handling live customer queries, contact collection and personalized follow-up across both channels.",
     "A 30% improvement in processing speed on the hot path, deployed to GCP Linux servers.",

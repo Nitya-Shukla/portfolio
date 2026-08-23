@@ -89,9 +89,9 @@ export function Wall() {
       <div className="grid gap-3 sm:grid-rows-2 lg:row-span-2">
         <Tile delay={0.1} className="justify-center">
           <p className="label">most recently</p>
-          <p className="mt-2 text-[15px] font-medium leading-tight">Founding engineer</p>
+          <p className="mt-2 text-[15px] font-medium leading-tight">SDE Intern</p>
           <p className="mt-1 font-mono text-[10px] text-muted-foreground">
-            SlothPays · 2024 to 2025
+            Fika AI Research · 2024 to 2025
           </p>
         </Tile>
         <Tile delay={0.14}>
