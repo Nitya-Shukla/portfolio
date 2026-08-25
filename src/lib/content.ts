@@ -154,3 +154,74 @@ export const education = {
   period: "Graduated 2026",
   place: "Jabalpur, India",
 } as const;
+
+/* ---------------------------------------------------------------------------
+ * Adapters. The readable page is shared with the other site, so it expects
+ * these names. Same shapes, her content.
+ * ------------------------------------------------------------------------- */
+
+export const site = {
+  ...her,
+  about:
+    "I like the parts of a system nobody demos: the request handler underneath a framework, the loop that has to hold sixty times a second, the tool an agent is allowed to call. Most of what I build is plumbing, and plumbing is what decides whether the nice part works.",
+} as const;
+
+/** What I work in. One line each, no more. */
+export const craft = [
+  {
+    label: "Backend",
+    line: "Python services that hold up: APIs, long-lived connections, and data models I can still read next year.",
+    kit: ["Python", "FastAPI", "PostgreSQL", "MongoDB", "WebSockets", "Node"],
+  },
+  {
+    label: "Agents and LLMs",
+    line: "Agents that do work rather than demos: typed tools, retrieval, and a reflex layer for when a model is too slow.",
+    kit: ["MCP", "LangGraph", "LangChain", "tool calling", "RAG"],
+  },
+  {
+    label: "Fundamentals",
+    line: "Writing the thing a framework hides, to know what it was hiding: HTTP handling, dispatch, game loops.",
+    kit: ["http.server", "OOP design", "pygame", "Linux"],
+  },
+  {
+    label: "Data and cloud",
+    line: "Somewhere for it all to live, and somewhere for it to run.",
+    kit: ["Neo4j", "Pinecone", "ChromaDB", "Docker", "AWS", "GCP"],
+  },
+] as const;
+
+/** Things I built end to end. */
+export const shipped = builds.map((b) => ({
+  name: b.name,
+  line: b.teaser,
+  kit: b.stack,
+}));
+
+/** Same slot as his "on the desk" section, her content. */
+export const now = {
+  reading: also,
+  chewing: [
+    "Agents that use tools well",
+    "What frameworks hide from you",
+    "Game loops and real-time code",
+  ],
+} as const;
+
+export const roles = [
+  {
+    org: experience.org,
+    /** The shared component prints this next to the org when set. */
+    note: "",
+    title: experience.role,
+    period: experience.period,
+    line: experience.line,
+  },
+] as const;
+
+export const side = [
+  {
+    org: education.school,
+    period: education.period,
+    line: `${education.degree}. ${education.place}.`,
+  },
+] as const;

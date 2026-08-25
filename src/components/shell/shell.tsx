@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Frame, Terminal } from "@/components/shell/terminal";
-import { Wall } from "@/components/bento/wall";
-import { Dock } from "@/components/bento/dock";
+import { Readable } from "@/components/readable";
 
 /**
  * Desktop gets the shell. Phones get the readable wall by default, because
@@ -27,17 +26,19 @@ export function Shell() {
 
   if (mode === "readable") {
     return (
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-36 pt-5 sm:px-6">
-        <button
-          type="button"
-          onClick={() => setMode("terminal")}
-          className="mb-4 rounded-md border border-border/80 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-lime/60 hover:text-lime"
-        >
-          open the terminal anyway
-        </button>
-        <Wall />
-        <Dock />
-      </main>
+      <>
+        <div className="grain" aria-hidden />
+        <div className="mx-auto w-full max-w-4xl px-5 pt-5">
+          <button
+            type="button"
+            onClick={() => setMode("terminal")}
+            className="rounded-md border border-border/80 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-lime/60 hover:text-lime"
+          >
+            open the terminal anyway
+          </button>
+        </div>
+        <Readable back={false} />
+      </>
     );
   }
 
