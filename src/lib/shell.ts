@@ -129,6 +129,7 @@ export const commands: Command[] = [
     run: () => [
       { kind: "link", text: her.email, href: her.links.email },
       { kind: "link", text: "github.com/Nitya-Shukla", href: her.links.github, external: true },
+      { kind: "link", text: "linkedin.com/in/nityashukla444", href: her.links.linkedin, external: true },
       gap(),
       t("open to backend and AI engineering roles", "dim"),
     ],

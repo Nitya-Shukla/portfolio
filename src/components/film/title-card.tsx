@@ -1,5 +1,5 @@
 import { ArrowDown, Mail, MapPin } from "lucide-react";
-import { Github } from "@/components/brand-icons";
+import { Github, Linkedin } from "@/components/brand-icons";
 import { site } from "@/lib/content";
 
 /** The title card. Name, one line, and a way to reach me. Nothing else. */
@@ -38,6 +38,15 @@ export function TitleCard() {
         >
           <Github className="size-3.5" />
           github
+        </a>
+        <a
+          href={site.links.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <Linkedin className="size-3.5" />
+          linkedin
         </a>
         <span className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
           <MapPin className="size-3.5" />

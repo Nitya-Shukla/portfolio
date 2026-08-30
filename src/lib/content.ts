@@ -14,6 +14,7 @@ export const her = {
   resume: "/Nitya_Shukla_Resume.pdf",
   links: {
     github: "https://github.com/Nitya-Shukla",
+    linkedin: "https://www.linkedin.com/in/nityashukla444/",
     email: "mailto:nityashukla444@gmail.com",
   },
 } as const;
