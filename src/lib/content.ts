@@ -89,9 +89,9 @@ export const builds: Build[] = [
       "A React frontend over a FastAPI backend, with per-session state so several games can run at once.",
       "Turns held to one to three seconds, because a guessing game that stalls stops being a game.",
     ],
-    close: "Built with my partner. The repository is not public yet.",
+    close: "Built with my partner.",
     stack: ["LangGraph", "FastAPI", "React", "Gemini", "Tavily"],
-    hrefNote: "link soon",
+    href: "https://github.com/Nitya-Shukla/akinator-game",
   },
   {
     slug: "alien-invasion",
