@@ -1,5 +1,5 @@
-import { Shell } from "@/components/shell/shell";
+import { Camp } from "@/components/camp/camp";
 
 export default function Home() {
-  return <Shell />;
+  return <Camp />;
 }

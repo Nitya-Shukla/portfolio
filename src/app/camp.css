@@ -1,0 +1,484 @@
+@layer components {
+/* ---------------------------------------------------------------------------
+ * The home page: a pixelated night camp (components/camp/world.ts) behind
+ * everything. Bone-white type over pine night; ember orange is the one accent
+ * in the copy; each craft keeps the colour of its runestone.
+ * ------------------------------------------------------------------------- */
+
+.camp {
+  --ground: #0d1714;
+  --ink: #efe6d2;
+  --muted: rgb(239 230 210 / 0.7);
+  --hair: rgb(239 230 210 / 0.16);
+  --ember: #ff8a3d;
+  --fs-label: 0.875rem;
+  --fs-body: 1.125rem;
+  --fs-mid: 1.375rem;
+  --fs-head: clamp(2.5rem, 6vw, 4.5rem);
+  --fs-display: clamp(2.75rem, 7vw, 6.75rem);
+  --pixel: var(--font-pixel), ui-monospace, monospace;
+  /* Pixel arrow cursor, drawn on the same grid as the world. */
+  --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath d='M3 3h3v3h3v3h3v3h3v3h-6v3h3v3h-3v-3h-3v3h-3z' fill='%23efe6d2' stroke='%230d1714' stroke-width='1.5'/%3E%3C/svg%3E") 3 3, auto;
+  position: relative;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  cursor: var(--cur);
+}
+.camp ::selection {
+  background: rgb(255 138 61 / 0.4);
+}
+.camp a:focus-visible,
+.camp button:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 4px;
+}
+
+/* The world: rendered at a third of the resolution, scaled up without smoothing. */
+.camp-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.camp[data-ready]:not([data-intro]) .camp-world {
+  opacity: 1;
+}
+
+/* Header. */
+.camp-head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 4.75rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(to bottom, rgb(13 23 20 / 0.85) 30%, rgb(13 23 20 / 0));
+}
+.camp-head-side {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--muted);
+  transition: opacity 0.6s ease 0.5s, color 150ms ease;
+}
+.camp-head-side:hover,
+.camp-head-side:focus-visible {
+  color: var(--ink);
+}
+.camp[data-intro] .camp-head-side {
+  opacity: 0;
+}
+.camp-sign {
+  grid-column: 2;
+  display: block;
+  width: 9rem;
+  transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.camp[data-intro] .camp-sign {
+  transform: translateY(calc(50vh - 2.4rem)) scale(2.4);
+}
+.camp-main {
+  position: relative;
+  z-index: 1;
+  /* Night air around every letter, so firelight and aurora never cut through the copy. */
+  text-shadow: 0 1px 12px rgb(13 23 20 / 0.9), 0 0 3px rgb(13 23 20 / 0.8);
+  transition: opacity 0.8s ease 0.35s;
+}
+.camp[data-intro] .camp-main {
+  opacity: 0;
+}
+
+/* The signature: the outline traces in, then the ink fills. */
+.signature {
+  width: 100%;
+  overflow: visible;
+}
+.signature-word {
+  font-family: var(--font-caveat), cursive;
+  font-size: 66px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: sigTrace 1.5s ease-in-out 0.25s forwards, sigInk 0.5s ease 1.45s forwards;
+}
+.signature-swash {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sigTrace 0.6s ease-out 1.55s forwards;
+}
+@keyframes sigTrace {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sigInk {
+  to { fill: currentColor; stroke-width: 0.4; }
+}
+
+/* Shared type. */
+.c-line {
+  max-width: 38ch;
+  margin-top: 1.1rem;
+  font-size: var(--fs-mid);
+  line-height: 1.45;
+}
+.c-head {
+  font-family: var(--pixel);
+  font-size: var(--fs-head);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.c-mini {
+  margin-top: 2.5rem;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+/* Hero. */
+.c-hero {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8rem clamp(1.25rem, 5vw, 4rem) clamp(3rem, 8vh, 5.5rem);
+}
+.c-kicker {
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+.c-title {
+  max-width: 16ch;
+  font-family: var(--pixel);
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.c-title em {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ember);
+}
+.c-sub {
+  max-width: 34ch;
+  margin-top: 1.75rem;
+  font-size: var(--fs-mid);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.c-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--muted);
+}
+/* A single pixel ember, flickering. */
+.c-spark {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--ember);
+  box-shadow: 0 0 8px var(--ember);
+  animation: spark 1.6s steps(4) infinite;
+}
+@keyframes spark {
+  50% { opacity: 0.45; transform: translateY(-2px); }
+}
+
+/* Tuner: a tall section with a sticky stage; scroll walks the camera between runestones. */
+.c-tuner {
+  position: relative;
+  height: 420vh;
+}
+.c-anchor {
+  position: absolute;
+  left: 0;
+}
+.c-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.25rem;
+  padding: 6rem clamp(1.25rem, 5vw, 4rem) 4rem;
+}
+@media (max-width: 899px) {
+  .c-stage {
+    justify-content: flex-end;
+  }
+}
+.c-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+/* Buttons and chips get stepped pixel corners, cut with clip-path. */
+.c-rail button,
+.c-kit li {
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+}
+.c-rail button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: rgb(239 230 210 / 0.1);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-shadow: none;
+  cursor: var(--cur);
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+.c-rail button:hover {
+  color: var(--ink);
+  background: rgb(239 230 210 / 0.18);
+}
+.c-rail button:active {
+  transform: translateY(2px);
+}
+.c-rail button[aria-current] {
+  background: var(--c);
+  color: var(--ground);
+}
+.c-panels {
+  display: grid;
+}
+.c-panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 220ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.c-panel[data-active] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.c-word {
+  font-family: var(--pixel);
+  font-size: clamp(2.75rem, 7vw, 6.25rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--c);
+  text-wrap: balance;
+}
+.c-kit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+.c-kit li {
+  padding: 0.35rem 0.85rem;
+  background: color-mix(in oklab, var(--c) 22%, rgb(13 23 20 / 0.7));
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+/* Shared section frame. */
+.c-block {
+  position: relative;
+  max-width: 76rem;
+  padding: clamp(6rem, 14vh, 10rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Builds. */
+.c-builds {
+  max-width: 44rem;
+  margin-top: 3rem;
+}
+.c-builds li {
+  padding-block: 2.25rem;
+  border-top: 2px dashed var(--hair);
+}
+.c-builds h3 {
+  font-family: var(--pixel);
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  transition: color 150ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.c-builds li:hover h3,
+.c-builds li:focus-within h3 {
+  color: var(--ember);
+  transform: translateX(0.5rem);
+}
+.c-kick {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  color: var(--ember);
+}
+.c-builds .c-line {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.c-stack {
+  margin-top: 0.9rem;
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+.c-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 138 61 / 0.6);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35rem;
+  transition: text-decoration-color 150ms ease;
+}
+.c-link:hover,
+.c-link:focus-visible {
+  text-decoration-color: var(--ember);
+}
+
+/* Work. */
+.c-work {
+  display: grid;
+  gap: 2rem 4rem;
+  max-width: 68rem;
+}
+@media (min-width: 900px) {
+  .c-work {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .c-side {
+    padding-top: 5.5rem;
+  }
+}
+.c-role {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 2px dashed var(--hair);
+}
+.c-role-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.c-role h3 {
+  font-size: var(--fs-mid);
+  font-weight: 800;
+}
+.c-role-top span {
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+.c-role-title {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--ember);
+}
+.c-work .c-line {
+  font-size: var(--fs-body);
+}
+.c-points {
+  margin-top: 1rem;
+}
+.c-points li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-top: 0.75rem;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--muted);
+}
+/* Square pixel bullets, in rune colours. */
+.c-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: #ff9a52;
+}
+.c-points li:nth-child(4n + 2)::before { background: #ff86c0; }
+.c-points li:nth-child(4n + 3)::before { background: #7dffc4; }
+.c-points li:nth-child(4n + 4)::before { background: #c8a6ff; }
+
+/* Footer, by the fire. */
+.c-foot {
+  max-width: none;
+  padding-bottom: clamp(8rem, 18vh, 12rem);
+  text-align: center;
+}
+.c-foot-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0.5em;
+  font-family: var(--pixel);
+  font-size: clamp(2.25rem, 6vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.c-foot-words a {
+  padding-inline: 0.1em;
+  transition: color 150ms ease;
+}
+.c-foot-words a:hover,
+.c-foot-words a:focus-visible {
+  color: var(--c);
+}
+.c-about {
+  max-width: 44ch;
+  margin: 3.5rem auto 0;
+  font-size: var(--fs-mid);
+  line-height: 1.45;
+}
+.c-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 2rem;
+  margin-top: 3rem;
+  font-size: var(--fs-mid);
+  font-weight: 700;
+}
+.c-foot-links a {
+  transition: color 150ms ease;
+}
+.c-foot-links a:hover,
+.c-foot-links a:focus-visible {
+  color: var(--ember);
+}
+
+@media (hover: none) {
+  .c-hover-only { display: none; }
+}
+@media (hover: hover) {
+  .c-touch-only { display: none; }
+}
+/* Reduced motion: fades and colour stay; movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .c-spark { animation: none; }
+  .c-panel { transform: none; transition: opacity 150ms ease; }
+  .c-builds li:hover h3,
+  .c-builds li:focus-within h3 { transform: none; }
+  .camp[data-intro] .camp-sign { transform: none; }
+}
+}
