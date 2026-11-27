@@ -56,8 +56,26 @@ export const builds: Build[] = [
     stack: ["Python", "Pipecat"],
   },
   {
-    slug: "minecraft-bot",
+    slug: "browser-task-agent",
     index: "02",
+    name: "Browser Task Agent",
+    kicker: "Plain English in, a working browser script out",
+    teaser: "An agent that writes its own Playwright script and fixes it.",
+    plate: "layers",
+    premise:
+      "Clicking through a web app to do the same task again and again is a script waiting to be written. So I made an agent write it, and let it see the page when it gets it wrong.",
+    points: [
+      "Describe a task in plain English, like adding a user to a Notion workspace, and the agent writes the Playwright script for it.",
+      "When a run fails it reads the screenshot, works out the right selectors and tries again.",
+      "It lands a working script, about 114 lines, in 8 to 10 attempts.",
+    ],
+    close: "The model does the writing. The screenshots keep it honest.",
+    stack: ["Python", "DeepAgents", "LangChain", "Gemini", "Playwright"],
+    href: "https://github.com/Nitya-Shukla/nl-to-playwright-agent",
+  },
+  {
+    slug: "minecraft-bot",
+    index: "03",
     name: "minecraft-bot",
     kicker: "An agent that plays Minecraft",
     teaser: "Ten tools, a reflex layer, and a voice in game chat.",
@@ -76,7 +94,7 @@ export const builds: Build[] = [
   },
   {
     slug: "web-server",
-    index: "03",
+    index: "04",
     name: "A web server",
     kicker: "Built from the request up",
     teaser: "A static file server with no framework underneath it.",
@@ -94,7 +112,7 @@ export const builds: Build[] = [
   },
   {
     slug: "akinator",
-    index: "04",
+    index: "05",
     name: "Akinator, agent edition",
     kicker: "Twenty questions, played by a model",
     teaser: "An agent that researches its own guesses mid-game.",
@@ -112,7 +130,7 @@ export const builds: Build[] = [
   },
   {
     slug: "alien-invasion",
-    index: "05",
+    index: "06",
     name: "Alien Invasion",
     kicker: "Where the loop started",
     teaser: "A 2D shooter, and the honest game loop underneath.",
@@ -155,7 +173,7 @@ export const toolbox = [
   { group: "Frontend", items: ["React", "Vite", "Streamlit"] },
   {
     group: "Tools",
-    items: ["Git", "GitHub Actions", "Docker", "Linux", "Postman", "n8n", "WhatsApp Business API"],
+    items: ["Git", "GitHub Actions", "Docker", "Playwright", "Linux", "Postman", "n8n", "WhatsApp Business API"],
   },
 ] as const;
 
