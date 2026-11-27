@@ -12,7 +12,7 @@
     margin: 0;
     font-family: "Noto Serif", Georgia, serif;
     font-size: 9.05pt;
-    line-height: 1.27;
+    line-height: 1.42;
     color: #0d1013;
     text-rendering: geometricPrecision;
   }
@@ -24,18 +24,18 @@
     font-size: 9.2pt; color: #2a3038; margin: 0 0 3.5pt;
     font-variant: small-caps; letter-spacing: 0.7pt;
   }
-  .contact { font-size: 8.6pt; color: #1a1f26; }
+  .contact { font-size: 8.3pt; color: #1a1f26; }
   .contact span { white-space: nowrap; }
-  .sep { color: #8b95a1; padding: 0 3.5pt; }
+  .sep { color: #8b95a1; padding: 0 2.5pt; }
 
   h2 {
     font-size: 9.4pt; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 1.1pt; margin: 7.5pt 0 3pt; padding-bottom: 1.6pt;
+    letter-spacing: 1.1pt; margin: 10pt 0 4pt; padding-bottom: 1.6pt;
     border-bottom: 0.9pt solid #0d1013;
   }
   section:first-of-type h2 { margin-top: 6pt; }
 
-  .entry { margin-bottom: 4.2pt; page-break-inside: avoid; }
+  .entry { margin-bottom: 6pt; page-break-inside: avoid; }
   .entry:last-child { margin-bottom: 0; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
   .org { font-weight: 600; font-size: 10pt; }
@@ -44,11 +44,11 @@
   .when { font-size: 8.6pt; color: #333a44; white-space: nowrap; }
 
   ul { margin: 2pt 0 0; padding-left: 11pt; }
-  li { margin-bottom: 1.3pt; }
+  li { margin-bottom: 2pt; }
   li::marker { color: #59626d; }
 
   .skills div { margin-bottom: 1.8pt; }
-  .summary { margin: 0; text-align: justify; }
+  .summary { margin: 0; }
   .stack { font-size: 8.6pt; color: #2a3038; font-style: italic; font-weight: 400; }
   .mono { font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
   .also { margin: 0; font-size: 9pt; }
@@ -62,7 +62,7 @@
   <p class="contact">
     <span>Jabalpur, India</span><span class="sep">|</span>
     <span>+91 78039 55902</span><span class="sep">|</span>
-    <span><a href="mailto:nityashukla444@gmail.com">nityashukla444@gmail.com</a></span><span class="sep">|</span>
+    <span><a href="mailto:nityashukla444@gmail.com">nityashukla444@gmail.com</a></span><br>
     <span><a href="https://github.com/Nitya-Shukla">github/Nitya-Shukla</a></span><span class="sep">|</span>
     <span><a href="https://www.linkedin.com/in/nityashukla444/">linkedin/nityashukla444</a></span><span class="sep">|</span>
     <span><a href="https://nitya-shukla.vercel.app">nitya-shukla.vercel.app</a></span>
@@ -72,9 +72,8 @@
 <section>
   <h2>Summary</h2>
   <p class="summary">
-    Backend engineer, computer science graduate of 2026, with a year interning on an agentic automation product
-    built on FastAPI and shipped to real users. Comfortable at both ends of the stack I care about: the HTTP
-    request-handling layer underneath, and the LLM tool-calling agents on top.
+    Backend engineer and 2026 computer science graduate, with a year interning on an agentic automation product
+    built on FastAPI and used by real customers. I work on both the HTTP layer underneath and the LLM agents on top.
   </p>
 </section>
 
@@ -95,12 +94,12 @@
 <section>
   <h2>Technical Skills</h2>
   <div class="skills">
-    <div><b>Languages:</b> Python, TypeScript/JavaScript, SQL, HTML/CSS</div>
-    <div><b>Backend:</b> FastAPI, Flask, Streamlit, Node, REST APIs, WebSockets, Pydantic, SQLAlchemy, pygame</div>
-    <div><b>Agents &amp; LLMs:</b> MCP servers and tools, tool calling, LangGraph, LangChain, RAG pipelines,
-      prompt design, structured output</div>
-    <div><b>Data &amp; Cloud:</b> PostgreSQL, MongoDB, Neo4j, Pinecone, ChromaDB, Supabase, Docker, AWS, GCP</div>
-    <div><b>Tools:</b> Git, Linux, Postman, n8n, node:test, HubSpot and Resend APIs</div>
+    <div><b>Languages:</b> Python, TypeScript, JavaScript, SQL, HTML/CSS</div>
+    <div><b>Backend:</b> FastAPI, Flask, Node.js, WebSockets, Pydantic, SQLAlchemy</div>
+    <div><b>AI:</b> LangGraph, LangChain, MCP, Gemini, Tavily, Pinecone, ChromaDB</div>
+    <div><b>Data &amp; Cloud:</b> PostgreSQL, MongoDB, Neo4j, Supabase, Docker, AWS, GCP</div>
+    <div><b>Frontend:</b> React, Vite, Streamlit</div>
+    <div><b>Tools:</b> Git, Linux, Postman, n8n, HubSpot API, Resend API</div>
   </div>
 </section>
 
@@ -110,14 +109,10 @@
     <div class="row"><span class="org">Fika Artificial Intelligence Research</span><span class="where">Remote, India</span></div>
     <div class="row"><span class="role">Software Development Engineer Intern</span><span class="when">Nov 2024 – Dec 2025</span></div>
     <ul>
-      <li>Built an agentic Instagram automation service on Python and FastAPI, integrated with the WhatsApp
-        Business API, handling live customer queries, contact collection and personalized LLM-driven follow-up
-        across both channels.</li>
-      <li>Optimized the processing path for a 30% speed improvement, and deployed to GCP Linux servers.</li>
-      <li>Built gamified learning backends (flashcard games) on FastAPI and MongoDB, using an LLM to generate
-        follow-up questions from a learner's answers.</li>
-      <li>Built a real-time school event management service on FastAPI and WebSockets, firing timed events
-        reliably over long-lived connections.</li>
+      <li>Built an agentic Instagram and WhatsApp service on FastAPI that answers customers and follows up with an LLM</li>
+      <li>Deployed it to GCP Linux servers and trimmed redundant steps from its processing path</li>
+      <li>Built gamified flashcard backends on FastAPI and MongoDB, with an LLM that writes follow-up questions</li>
+      <li>Built a real-time school event service on FastAPI and WebSockets that fires timed events over long-lived connections</li>
     </ul>
   </div>
 </section>
@@ -132,14 +127,9 @@
       <span class="when"><a href="https://github.com/Nitya-Shukla/minecraft_agent">github</a></span>
     </div>
     <ul>
-      <li>Built the hands and eyes for an LLM agent that plays Minecraft: ten MCP tools covering movement,
-        mining, placing, crafting, eating, dropping items, world state, block search, status and abort, each with
-        a typed schema the model is held to.</li>
-      <li>Added an in-process reflex layer that reacts to game events without a model round trip, because a
-        creeper fuse lasts 1.5 seconds and a chat round trip does not fit inside it.</li>
-      <li>Gave the agent a voice in game chat, scripted the server bootstrap so the stack starts with one
-        command, and covered the bot, chat, tool and reflex layers with around twenty test files, including live
-        tests against a running server.</li>
+      <li>Built ten typed MCP tools in TypeScript, from mining to crafting, for an LLM agent driving a mineflayer bot</li>
+      <li>Added a reflex layer with no model in the loop, since a creeper fuse (1.5 s) is shorter than a model round trip</li>
+      <li>Scripted one-command server setup and wrote about twenty test files, including live tests against a running server</li>
     </ul>
   </div>
 
@@ -150,12 +140,8 @@
       <span class="when"><a href="https://github.com/Nitya-Shukla/web_server">github</a></span>
     </div>
     <ul>
-      <li>Static file server written directly against Python's low-level HTTP request handler, to understand what
-        a framework does before letting one do it.</li>
-      <li>Request handling expressed as an ordered set of case objects, each deciding whether it applies and how
-        to respond: missing path, plain file, directory with an index, directory without one, and a catch-all.</li>
-      <li>Serves files and generated directory listings with correct status codes, and renders HTML error pages
-        for anything it cannot resolve.</li>
+      <li>Wrote a static file server directly on Python's BaseHTTPRequestHandler, to learn what a framework does underneath</li>
+      <li>Routed requests through ordered case handlers (missing path, file, directory, catch-all) with correct status codes</li>
     </ul>
   </div>
 
@@ -166,10 +152,8 @@
       <span class="when"><a href="https://github.com/Nitya-Shukla/akinator-game">github</a></span>
     </div>
     <ul>
-      <li>Twenty questions played by a single agent with tools, using live web search to research candidate
-        answers between turns.</li>
-      <li>React and Vite frontend over a FastAPI backend with per-session state, holding turns to one to three
-        seconds.</li>
+      <li>Built twenty questions as a LangGraph loop with typed state and an edge that ends the game on a correct guess</li>
+      <li>Gave Gemini two tools, Tavily web search and a final-guess call, behind a FastAPI backend and a React frontend</li>
     </ul>
   </div>
 
@@ -180,8 +164,7 @@
       <span class="when"><a href="https://github.com/Nitya-Shukla/alien_invasion">github</a></span>
     </div>
     <ul>
-      <li>Object-oriented arcade game: sprite groups for the alien fleet and bullets, fleet spawning and edge
-        detection, collision handling, lives and restart flow, a play button, and per-frame keyboard input.</li>
+      <li>Built an object-oriented arcade game on pygame with sprite groups, collision handling, lives and a restart flow</li>
     </ul>
   </div>
 

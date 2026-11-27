@@ -39,6 +39,9 @@
 \raggedright
 \setlength{\tabcolsep}{0in}
 
+% Space between bullets. Keep it small: content fills the page, not padding.
+\newlength{\itemgap}\setlength{\itemgap}{3pt}
+
 % Sections formatting
 \titleformat{\section}{
   \vspace{-4pt}\scshape\raggedright\large
@@ -84,7 +87,7 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt, parsep=0pt, topsep=2pt, partopsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=\itemgap, parsep=0pt, topsep=2pt, partopsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
@@ -92,36 +95,29 @@
 
 \begin{document}
 
+
 %----------HEADING----------
 \begin{center}
     \textbf{\Huge \scshape Nitya Shukla} \\ \vspace{1pt}
     \small +91 78039 55902 $|$ \href{mailto:nityashukla444@gmail.com}{\underline{nityashukla444@gmail.com}} $|$
-    \href{https://github.com/Nitya-Shukla}{\underline{github.com/Nitya-Shukla}} $|$
-    \href{https://www.linkedin.com/in/nityashukla444/}{\underline{linkedin.com/in/nityashukla444}} $|$
-    \href{https://nitya-shukla.vercel.app}{\underline{nitya-shukla.vercel.app}} $|$
-    Jabalpur, India
+    \href{https://github.com/Nitya-Shukla}{\underline{github/Nitya-Shukla}} $|$
+    \href{https://www.linkedin.com/in/nityashukla444/}{\underline{linkedin/nityashukla444}} $|$
+    \href{https://nitya-shukla.vercel.app}{\underline{nitya-shukla.vercel.app}}
 \end{center}
-
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Gyan Ganga Institute of Technology and Sciences}{Jabalpur, India}
-      {Bachelor of Technology in Computer Science and Engineering}{July 2021 -- June 2026}
-  \resumeSubHeadingListEnd
 
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Software Development Engineer Intern}{Nov. 2024 -- Dec. 2025}
+      {Software Development Engineer Intern}{Nov 2024 -- Dec 2025}
       {Fika Artificial Intelligence Research}{Remote, India}
       \resumeItemListStart
-        \resumeItem{Built an agentic Instagram automation service on Python and FastAPI, integrated with the WhatsApp Business API, handling live customer queries, contact collection and personalised LLM-driven follow-up across both channels}
-        \resumeItem{Optimised the processing path for a 30\% speed improvement and deployed to GCP Linux servers}
-        \resumeItem{Built gamified learning backends (flashcard games) on FastAPI and MongoDB, using an LLM to generate follow-up questions from a learner's answers}
-        \resumeItem{Built a real-time school event management service on FastAPI and WebSockets, firing timed events reliably over long-lived connections}
+        \resumeItem{Built an agentic chatbot on FastAPI for Instagram and WhatsApp that handled thousands of customer queries}
+        \resumeItem{Set up GitHub Actions CI/CD to deploy it to Google Cloud Run}
+        \resumeItem{Built a full-stack flashcards web app on FastAPI and MongoDB, with study modes and class leaderboards}
+        \resumeItem{Built an adaptive mode where the LLM explains a topic, quizzes it, and re-teaches with a new question on a miss}
+        \resumeItem{Built a full-stack real-time whiteboard web app on FastAPI and WebSockets}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -131,33 +127,41 @@
     \resumeSubHeadingListStart
 
       \resumeProjectHeading
-          {\textbf{minecraft-bot, an agent that plays Minecraft} $|$ \emph{TypeScript, MCP, mineflayer, Node}}{\href{https://github.com/Nitya-Shukla/minecraft_agent}{\underline{github}}}
+          {\textbf{Voice Agent with Browser Automation} $|$ \emph{Python, Pipecat}}{}
           \resumeItemListStart
-            \resumeItem{Built the hands and eyes for an LLM agent that plays Minecraft: ten MCP tools covering movement, mining, placing, crafting, eating, dropping items, world state, block search, status and abort, each with a typed schema the model is held to}
-            \resumeItem{Added an in-process reflex layer that reacts to game events without a model round trip, because a creeper fuse lasts 1.5 seconds and a chat round trip does not fit inside it}
-            \resumeItem{Gave the agent a voice in game chat, scripted the Minecraft server bootstrap so the whole stack starts with one command, and covered the bot, chat, tool and reflex layers with around twenty test files including live tests against a running server}
-          \resumeItemListEnd
+        \resumeItem{Built a Pipecat voice agent that hands research jobs to a browser automation agent}
+        \resumeItem{Reads a file of company names, finds each company's recruiters online and writes their details back}
+        \resumeItem{Falls back to finding the company's engineers when no recruiter turns up}
+      \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{A web server, built from the request up} $|$ \emph{Python}}{\href{https://github.com/Nitya-Shukla/web_server}{\underline{github}}}
+          {\textbf{minecraft-bot} $|$ \emph{TypeScript, MCP, mineflayer, Node}}{\href{https://github.com/Nitya-Shukla/minecraft_agent}{\underline{source}}}
           \resumeItemListStart
-            \resumeItem{Static file server written directly against Python's low-level HTTP request handler, to understand what a framework does before letting one do it}
-            \resumeItem{Request handling expressed as an ordered set of case objects, each deciding whether it applies and how to respond: missing path, plain file, directory with an index, directory without one, and a catch-all}
-            \resumeItem{Serves files and generated directory listings with correct status codes, and renders HTML error pages for anything it cannot resolve}
-          \resumeItemListEnd
+        \resumeItem{Built ten typed MCP tools in TypeScript, from mining to crafting, for an LLM agent driving a mineflayer bot}
+        \resumeItem{Added a reflex layer with no model in the loop, since a creeper fuse (1.5 s) is shorter than a model round trip}
+        \resumeItem{Scripted one-command server setup and wrote about twenty test files, including live tests against a running server}
+      \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{Akinator, agent edition} $|$ \emph{LangGraph, FastAPI, React, Gemini, Tavily}}{\href{https://github.com/Nitya-Shukla/akinator-game}{\underline{github}}}
+          {\textbf{Akinator, agent edition} $|$ \emph{LangGraph, FastAPI, React, Gemini, Tavily}}{\href{https://github.com/Nitya-Shukla/akinator-game}{\underline{source}}}
           \resumeItemListStart
-            \resumeItem{Twenty questions played by a single agent with tools, using live web search to research candidate answers between turns}
-            \resumeItem{React and Vite frontend over a FastAPI backend with per-session state, holding turns to one to three seconds}
-          \resumeItemListEnd
+        \resumeItem{Built twenty questions as a LangGraph loop with typed state and an edge that ends the game on a correct guess}
+        \resumeItem{Gave Gemini two tools, Tavily web search and a final-guess call, behind a FastAPI backend and a React frontend}
+      \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{Alien Invasion, 2D space shooter} $|$ \emph{Python, pygame}}{\href{https://github.com/Nitya-Shukla/alien_invasion}{\underline{github}}}
+          {\textbf{Web server from scratch} $|$ \emph{Python}}{\href{https://github.com/Nitya-Shukla/web_server}{\underline{source}}}
           \resumeItemListStart
-            \resumeItem{Object-oriented arcade game: sprite groups for the alien fleet and bullets, fleet spawning and edge detection, collision handling, lives and restart flow, a play button, and per-frame keyboard input}
-          \resumeItemListEnd
+        \resumeItem{Wrote a static file server directly on Python's BaseHTTPRequestHandler, to learn what frameworks hide}
+        \resumeItem{Routed requests through ordered case handlers (missing path, file, directory, catch-all) with correct status codes}
+      \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Alien Invasion} $|$ \emph{Python, pygame}}{\href{https://github.com/Nitya-Shukla/alien_invasion}{\underline{source}}}
+          \resumeItemListStart
+        \resumeItem{Built an object-oriented arcade game on pygame with sprite groups, collision handling, lives and a restart flow}
+      \resumeItemListEnd
+
 
     \resumeSubHeadingListEnd
 
@@ -165,23 +169,21 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, TypeScript/JavaScript, SQL, HTML/CSS} \\
-     \textbf{Backend}{: FastAPI, Flask, Streamlit, Node, REST APIs, WebSockets, Pydantic, SQLAlchemy, pygame} \\
-     \textbf{Agents and LLMs}{: MCP servers and tools, tool calling, LangGraph, LangChain, RAG pipelines, prompt design, structured output} \\
-     \textbf{Data and Cloud}{: PostgreSQL, MongoDB, Neo4j, Pinecone, ChromaDB, Supabase, Docker, AWS, GCP} \\
-     \textbf{Tools}{: Git, Linux, Postman, n8n, node:test, HubSpot and Resend APIs}
+     \textbf{Languages}{: Python, TypeScript, JavaScript, SQL, HTML/CSS} \\
+     \textbf{Backend}{: FastAPI, Flask, Node.js, WebSockets, Pydantic, SQLAlchemy} \\
+     \textbf{AI}{: LangGraph, LangChain, MCP, Pipecat, Gemini, Tavily, Pinecone, ChromaDB} \\
+     \textbf{Data and Cloud}{: PostgreSQL, MongoDB, Neo4j, Supabase, AWS, GCP (Cloud Run)} \\
+     \textbf{Frontend}{: React, Vite, Streamlit} \\
+     \textbf{Tools}{: Git, GitHub Actions, Docker, Linux, Postman, n8n, WhatsApp Business API, HubSpot API, Resend API}
     }}
  \end{itemize}
 
-%-----------ALSO BUILT-----------
-\section{Also Built}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{FamilyGuard}{: a Neo4j health knowledge graph with Pinecone retrieval and LLM-generated clinical summaries} \\
-     \textbf{Lead-generation pipeline}{: an n8n workflow with an LLM verification step before anything reaches a human} \\
-     \textbf{CRM email automation}{: an automated mailing service on the Resend and HubSpot APIs}
-    }}
- \end{itemize}
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {B.Tech. in Computer Science and Engineering}{2022 -- 2026}
+      {Gyan Ganga Institute of Technology and Sciences}{Jabalpur, India}
+  \resumeSubHeadingListEnd
 
-%-------------------------------------------
 \end{document}
