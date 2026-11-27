@@ -39,8 +39,25 @@ export type Build = {
 
 export const builds: Build[] = [
   {
-    slug: "minecraft-bot",
+    slug: "voice-agent",
     index: "01",
+    name: "Voice Agent with Browser Automation",
+    kicker: "Ask out loud, and a browser does the digging",
+    teaser: "A Pipecat voice agent that finds the recruiters for you.",
+    plate: "branch",
+    premise:
+      "Finding the right person to write to at a company is slow, repetitive browsing. So I handed the browsing to an agent and put a voice in front of it.",
+    points: [
+      "A Pipecat voice agent that hands research jobs to a browser automation agent.",
+      "It reads a file of company names, finds each company's recruiters online and writes their details back.",
+      "When no recruiter turns up, it falls back to finding the company's engineers instead.",
+    ],
+    close: "The code goes public soon.",
+    stack: ["Python", "Pipecat"],
+  },
+  {
+    slug: "minecraft-bot",
+    index: "02",
     name: "minecraft-bot",
     kicker: "An agent that plays Minecraft",
     teaser: "Ten tools, a reflex layer, and a voice in game chat.",
@@ -59,7 +76,7 @@ export const builds: Build[] = [
   },
   {
     slug: "web-server",
-    index: "02",
+    index: "03",
     name: "A web server",
     kicker: "Built from the request up",
     teaser: "A static file server with no framework underneath it.",
@@ -77,7 +94,7 @@ export const builds: Build[] = [
   },
   {
     slug: "akinator",
-    index: "03",
+    index: "04",
     name: "Akinator, agent edition",
     kicker: "Twenty questions, played by a model",
     teaser: "An agent that researches its own guesses mid-game.",
@@ -95,7 +112,7 @@ export const builds: Build[] = [
   },
   {
     slug: "alien-invasion",
-    index: "04",
+    index: "05",
     name: "Alien Invasion",
     kicker: "Where the loop started",
     teaser: "A 2D shooter, and the honest game loop underneath.",
@@ -119,28 +136,27 @@ export const experience = {
   period: "Nov 2024 to Dec 2025",
   line: "Backend work on an agentic automation product: the services under it, the integrations around it, and the LLM pieces on top.",
   points: [
-    "An agentic Instagram service on FastAPI, wired to the WhatsApp Business API, handling live customer queries, contact collection and personalized follow-up across both channels.",
-    "A 30% improvement in processing speed on the hot path, deployed to GCP Linux servers.",
-    "Gamified learning backends on FastAPI and MongoDB, with an LLM generating follow-up questions from a learner's answers.",
-    "A real-time school event service on FastAPI and WebSockets, firing timed events reliably over long-lived connections.",
+    "An agentic chatbot on FastAPI for Instagram and WhatsApp, which handled thousands of customer queries.",
+    "GitHub Actions CI/CD that deploys it to Google Cloud Run.",
+    "A full-stack flashcards web app on FastAPI and MongoDB, with study modes and class leaderboards.",
+    "An adaptive mode where the LLM explains a topic, quizzes it, and re-teaches with a new question after a miss.",
+    "A full-stack real-time whiteboard web app on FastAPI and WebSockets.",
   ],
 } as const;
 
 export const toolbox = [
-  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
-  {
-    group: "Backend",
-    items: ["FastAPI", "Flask", "Node", "REST", "WebSockets", "Pydantic", "SQLAlchemy"],
-  },
-  {
-    group: "Agents and LLMs",
-    items: ["MCP", "tool calling", "LangGraph", "LangChain", "RAG", "structured output"],
-  },
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "HTML/CSS"] },
+  { group: "Backend", items: ["FastAPI", "Flask", "Node.js", "WebSockets", "Pydantic", "SQLAlchemy"] },
+  { group: "AI", items: ["LangGraph", "LangChain", "MCP", "Pipecat", "Gemini", "Tavily", "Pinecone", "ChromaDB"] },
   {
     group: "Data and cloud",
-    items: ["PostgreSQL", "MongoDB", "Neo4j", "Pinecone", "ChromaDB", "Docker", "AWS", "GCP"],
+    items: ["PostgreSQL", "MongoDB", "Neo4j", "Supabase", "AWS", "GCP (Cloud Run)"],
   },
-  { group: "Also", items: ["Linux", "Git", "Postman", "n8n", "pygame", "node:test"] },
+  { group: "Frontend", items: ["React", "Vite", "Streamlit"] },
+  {
+    group: "Tools",
+    items: ["Git", "GitHub Actions", "Docker", "Linux", "Postman", "n8n", "WhatsApp Business API"],
+  },
 ] as const;
 
 export const also = [
@@ -152,7 +168,7 @@ export const also = [
 export const education = {
   school: "Gyan Ganga Institute of Technology and Sciences",
   degree: "B.Tech Computer Science and Engineering",
-  period: "Graduated 2026",
+  period: "2022 to 2026",
   place: "Jabalpur, India",
 } as const;
 
@@ -177,7 +193,7 @@ export const craft = [
   {
     label: "Agents and LLMs",
     line: "Agents that do work rather than demos: typed tools, retrieval, and a reflex layer for when a model is too slow.",
-    kit: ["MCP", "LangGraph", "LangChain", "tool calling", "RAG"],
+    kit: ["MCP", "LangGraph", "LangChain", "Pipecat", "Gemini"],
   },
   {
     label: "Fundamentals",
@@ -187,7 +203,7 @@ export const craft = [
   {
     label: "Data and cloud",
     line: "Somewhere for it all to live, and somewhere for it to run.",
-    kit: ["Neo4j", "Pinecone", "ChromaDB", "Docker", "AWS", "GCP"],
+    kit: ["Neo4j", "Pinecone", "Docker", "AWS", "GCP Cloud Run", "GitHub Actions"],
   },
 ] as const;
 
