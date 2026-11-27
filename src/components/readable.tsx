@@ -1,7 +1,7 @@
 "use client";
 
 import { TitleCard } from "@/components/film/title-card";
-import { ActOne, ActThree, ActTwo, Credits } from "@/components/film/acts";
+import { ActOne, ActTwo, Credits } from "@/components/film/acts";
 import { EndCard } from "@/components/film/end-card";
 
 /**
@@ -25,7 +25,6 @@ export function Readable({ back = true }: { back?: boolean }) {
       <TitleCard />
       <ActOne />
       <ActTwo />
-      <ActThree />
       <Credits />
       <EndCard />
     </main>

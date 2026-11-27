@@ -12,7 +12,7 @@ const PROMPT = "nitya@shukla ~ %";
 /** The session that plays itself before anyone touches the keyboard. */
 const OPENING = ["neofetch", "ls"];
 
-const CHIPS = ["whoami", "ls", "stack", "work", "also", "contact", "resume", "help"];
+const CHIPS = ["whoami", "ls", "stack", "work", "contact", "resume", "help"];
 
 let nextId = 1;
 

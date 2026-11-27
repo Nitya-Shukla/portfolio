@@ -1,4 +1,4 @@
-import { craft, now, roles, shipped, side } from "@/lib/content";
+import { craft, roles, shipped, side } from "@/lib/content";
 import { Act, Cut } from "@/components/film/act";
 
 export function ActOne() {
@@ -43,37 +43,6 @@ export function ActTwo() {
           </li>
         ))}
       </ol>
-    </Act>
-  );
-}
-
-export function ActThree() {
-  return (
-    <Act id="now" numeral="also" title="Other things I built">
-      <div className="grid gap-10 sm:grid-cols-2">
-        <Cut>
-          <p className="label">side projects</p>
-          <ul className="mt-4 space-y-2">
-            {now.reading.map((r) => (
-              <li key={r} className="flex gap-3 text-[15px] leading-relaxed text-foreground/85">
-                <span className="mt-2.5 h-px w-4 shrink-0 bg-primary/70" />
-                <span>{r}</span>
-              </li>
-            ))}
-          </ul>
-        </Cut>
-        <Cut delay={0.06}>
-          <p className="label">interested in</p>
-          <ul className="mt-4 space-y-2">
-            {now.chewing.map((c) => (
-              <li key={c} className="flex gap-3 text-[15px] leading-relaxed text-muted-foreground">
-                <span className="mt-2.5 h-px w-4 shrink-0 bg-primary/40" />
-                <span>{c}</span>
-              </li>
-            ))}
-          </ul>
-        </Cut>
-      </div>
     </Act>
   );
 }

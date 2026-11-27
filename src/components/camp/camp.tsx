@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { also, builds, craft, education, experience, her, site } from "@/lib/content";
+import { builds, craft, education, experience, her, site } from "@/lib/content";
 import { RUNE_COLORS, type World } from "@/components/camp/world";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -218,12 +218,6 @@ export function Camp() {
             </div>
           </div>
           <div className="c-side">
-            <h2 className="c-mini">Also built</h2>
-            <ul className="c-points">
-              {also.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
             <h2 className="c-mini">Studied</h2>
             <p className="c-line">
               {education.degree}, {education.school}. {education.period}.

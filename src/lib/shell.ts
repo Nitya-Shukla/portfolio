@@ -1,4 +1,4 @@
-import { also, builds, education, experience, her, toolbox } from "@/lib/content";
+import { builds, education, experience, her, toolbox } from "@/lib/content";
 
 /** One rendered line of terminal output. */
 export type Line =
@@ -117,11 +117,6 @@ export const commands: Command[] = [
     run: () => toolbox.map((g) => kv(g.group.toLowerCase(), g.items.join(", "))),
   },
   { name: "work", help: "where I have worked", run: () => runWork() },
-  {
-    name: "also",
-    help: "other things I built",
-    run: () => [t("also built", "dim"), ...also.map((a) => t(`- ${a}`))],
-  },
   { name: "edu", help: "education", run: () => runEdu() },
   {
     name: "contact",

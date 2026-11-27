@@ -159,12 +159,6 @@ export const toolbox = [
   },
 ] as const;
 
-export const also = [
-  "FamilyGuard, a Neo4j health knowledge graph with Pinecone retrieval and LLM-written summaries.",
-  "A lead-generation pipeline on n8n with an LLM verification step before anything reaches a human.",
-  "A CRM email automation service on the Resend and HubSpot APIs.",
-] as const;
-
 export const education = {
   school: "Gyan Ganga Institute of Technology and Sciences",
   degree: "B.Tech Computer Science and Engineering",
@@ -213,16 +207,6 @@ export const shipped = builds.map((b) => ({
   line: b.teaser,
   kit: b.stack,
 }));
-
-/** Same slot as his "on the desk" section, her content. */
-export const now = {
-  reading: also,
-  chewing: [
-    "Agents that use tools well",
-    "What frameworks hide from you",
-    "Game loops and real-time code",
-  ],
-} as const;
 
 export const roles = [
   {
